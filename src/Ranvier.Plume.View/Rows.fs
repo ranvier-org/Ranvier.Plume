@@ -86,12 +86,48 @@ module internal Html =
             escapeInto builder text 0 text.Length
             builder.ToString ()
 
-/// The markup of lines, kept by line text. When the cache holds `capacity` lines it starts again empty.
+/// Limits retained UTF-16 text in both keys and markup, and limits the number of entries independently.
+type internal MarkupEntries(capacity: int, budget: int64) =
+    let recent = LinkedList<struct (string * string)> ()
+    let byLine = Dictionary<string, LinkedListNode<struct (string * string)>> (StringComparer.Ordinal)
+    let mutable units = 0L
+
+    member _.Count = byLine.Count
+
+    member _.Clear() =
+        recent.Clear ()
+        byLine.Clear ()
+        units <- 0L
+
+    member _.TryGet(line: string) =
+        let mutable node = null
+        if byLine.TryGetValue (line, &node) then
+            if not (obj.ReferenceEquals (node, recent.First)) then
+                recent.Remove node
+                recent.AddFirst node
+            let struct (_, markup) = node.Value
+            ValueSome markup
+        else
+            ValueNone
+
+    member _.Add(line: string, markup: string) =
+        let weight = int64 line.Length + int64 markup.Length
+        if capacity > 0 && weight <= budget then
+            while byLine.Count >= capacity || units + weight > budget do
+                let struct (oldLine, oldMarkup) = recent.Last.Value
+                recent.RemoveLast ()
+                byLine.Remove oldLine |> ignore
+                units <- units - int64 oldLine.Length - int64 oldMarkup.Length
+            byLine.Add (line, recent.AddFirst (struct (line, markup)))
+            units <- units + weight
+
+/// Line markup for the current language and tab stops.
 [<Sealed>]
 type internal MarkupCache(theme: Theme, capacity: int) =
     let classes = Dictionary<int, string> ()
-    let lines = Dictionary<string, string> (StringComparer.Ordinal)
-    let builder = StringBuilder 256
+    let budget = 4L * 1024L * 1024L
+    let lines = MarkupEntries (capacity, budget)
+    let mutable builder = StringBuilder 256
     let mutable held: Language voption = ValueNone
     let mutable heldTabSize = 4
     let mutable hits = 0L
@@ -158,7 +194,9 @@ type internal MarkupCache(theme: Theme, capacity: int) =
             if spans = 0 then
                 builder.Append "<!---->" |> ignore
 
-            builder.ToString ()
+            let markup = builder.ToString ()
+            if int64 line.Length + int64 markup.Length > budget then builder <- StringBuilder 256
+            markup
 
     /// The markup of `line`: its text escaped, with a span for each token whose tag the theme gives a class, and
     /// an empty comment after a line without such a span. A line with a tab or a character outside ASCII is laid on
@@ -180,19 +218,14 @@ type internal MarkupCache(theme: Theme, capacity: int) =
             misses <- misses + 1L
             this.Build (language, tabSize, line)
         else
-            let mutable markup: string = null
-
-            if lines.TryGetValue (line, &markup) then
+            match lines.TryGet line with
+            | ValueSome markup ->
                 hits <- hits + 1L
                 markup
-            else
+            | ValueNone ->
                 misses <- misses + 1L
-
-                if lines.Count >= capacity then
-                    lines.Clear ()
-
                 let made = this.Build (language, tabSize, line)
-                lines[line] <- made
+                lines.Add (line, made)
                 made
 
 /// What the rows are computed from beside the text, the state and the scroll position. A new value recomputes

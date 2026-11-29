@@ -2,6 +2,7 @@ module Ranvier.Plume.Tests.EditorTests
 
 open System
 open System.Threading
+open System.Threading.Tasks
 open Expecto
 open Ranvier
 open Ranvier.Plume
@@ -159,6 +160,26 @@ let documentTests =
                     graph.Pump () |> ignore
                     Expect.equal (textOf document) "ab023456789" "the character it named is deleted in the current text"
                     Expect.equal (reader.Read ()).Length 2 "the reader has both transactions")
+
+            testCase "a guarded graph posts one drain for a burst of document transactions"
+            <| fun () ->
+                let drains = ResizeArray<Action> ()
+                let dispatcher = { new IGraphDispatcher with member _.Post drain = drains.Add drain }
+                use graph = new Graph (GraphOptions.Default.WithDispatcher dispatcher)
+                use _active = graph.Activate ()
+                let document = Document.create Text.empty
+                let reader = document.Reader ()
+                let letters = "abcdefghijklmnop"
+                let postBurst () =
+                    for index in 0 .. letters.Length - 1 do
+                        document.Post [ insert index (string letters[index]) ]
+                let worker = Task.Factory.StartNew (postBurst, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default)
+                worker.GetAwaiter().GetResult()
+                Expect.equal document.Head.Value 0L "nothing was applied off-thread"
+                Expect.equal drains.Count 1 "one dispatcher wakeup before the drain"
+                drains[0].Invoke ()
+                Expect.equal (textOf document) letters "all edits were applied in posting order"
+                Expect.sequenceEqual (reader.Read () |> Seq.map _.Seq) [ 1L .. int64 letters.Length ] "every transaction was logged"
 
             testCase "Post from another thread lands when the graph pumps"
             <| fun () ->

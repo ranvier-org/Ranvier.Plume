@@ -42,7 +42,7 @@ foreach ($id in 'Ranvier.Plume', 'Ranvier.Plume.View', 'Ranvier.Plume.Traced', '
                 if (($deps | Where-Object id -eq "Ranvier.Css.View$suffix").version -ne '0.3.1') { throw "$id has unexpected css view dependency" }
                 $keyboard = "Ranvier.Keyboard.Dom$suffix"
             } else {
-                if (($deps | Where-Object id -eq "Ranvier$suffix").version -ne '0.2.1') { throw "$id has unexpected core dependency" }
+                if (($deps | Where-Object id -eq "Ranvier$suffix").version -ne '0.2.5') { throw "$id has unexpected core dependency" }
                 if ($names -notcontains 'fable/Keymap.fs') { throw "$id missing Fable keymap source" }
                 $keyboard = "Ranvier.Keyboard$suffix"
             }

@@ -14,7 +14,7 @@
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
         <!-- Fable.Package.SDK sets DebugType=embedded: the PDB (with SourceLink) lives in each dll, so no .snupkg is produced. -->
         <IncludeSymbols>false</IncludeSymbols>
-        <RanvierVersion Condition="'$(RanvierVersion)' == ''">0.2.1</RanvierVersion>
+        <RanvierVersion Condition="'$(RanvierVersion)' == ''">0.2.5</RanvierVersion>
         <RanvierKeyboardVersion Condition="'$(RanvierKeyboardVersion)' == ''">0.2.0</RanvierKeyboardVersion>
         <RanvierViewVersion Condition="'$(RanvierViewVersion)' == ''">0.4.0</RanvierViewVersion>
         <RanvierCssVersion Condition="'$(RanvierCssVersion)' == ''">0.3.0</RanvierCssVersion>

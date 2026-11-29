@@ -1227,6 +1227,32 @@ let markupTests =
     testList
         "Markup"
         [
+            testCase "weight pressure evicts just enough older lines to fit both strings"
+            <| fun () ->
+                let cache = MarkupEntries (8, 12L)
+                for key in [ "aa"; "bb"; "cc" ] do cache.Add (key, key)
+                cache.TryGet "aa" |> ignore
+                cache.Add ("new", "12345")
+                Expect.equal (cache.TryGet "aa") (ValueSome "aa") "the refreshed line still fits"
+                Expect.equal (cache.TryGet "bb", cache.TryGet "cc") (ValueNone, ValueNone) "both older entries went"
+                Expect.equal (cache.TryGet "new") (ValueSome "12345") "the new entry exactly fills the budget"
+
+            testCase "a recent row survives eviction and an oversized line bypasses the cache"
+            <| fun () ->
+                let cache = MarkupCache (EditorView.defaults.Theme, 2)
+                let read line = cache.Markup (ValueNone, true, 4, line) |> ignore
+                for line in [ "hot"; "old"; "hot"; "new"; "hot" ] do read line
+                Expect.equal cache.Hits 2L "the least recently used row was evicted"
+                let oversized = String ('x', 2 * 1024 * 1024)
+                read oversized
+                read oversized
+                read "hot"
+                Expect.equal (cache.Hits, cache.Misses) (3L, 5L) "key and markup together exceed the budget"
+                cache.Reset ()
+                Expect.equal (cache.Hits, cache.Misses) (0L, 0L) "reset clears counters"
+                read "hot"
+                Expect.equal cache.Misses 1L "reset also drops the rows"
+
             testCase "the markup of a line draws a tab as spaces and boxes a character outside ASCII"
             <| fun () ->
                 let cache = MarkupCache (EditorView.defaults.Theme, 16)
