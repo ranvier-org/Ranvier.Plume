@@ -36,17 +36,17 @@ foreach ($id in 'Ranvier.Plume', 'Ranvier.Plume.View', 'Ranvier.Plume.Traced', '
             if ($assembly -eq 'Ranvier.Plume.View') {
                 $sibling = $deps | Where-Object id -eq "Ranvier.Plume$suffix"
                 if ($sibling.version -ne "[$version]") { throw "$id must pin its matching state package" }
-                if (($deps | Where-Object id -eq "Ranvier.View$suffix").version -ne '0.4.0') { throw "$id has unexpected view dependency" }
-                if (($deps | Where-Object id -eq "Ranvier.View.Dom$suffix").version -ne '0.4.0') { throw "$id has unexpected view dom dependency" }
-                if (($deps | Where-Object id -eq "Ranvier.Css$suffix").version -ne '0.3.0') { throw "$id has unexpected css dependency" }
-                if (($deps | Where-Object id -eq "Ranvier.Css.View$suffix").version -ne '0.3.1') { throw "$id has unexpected css view dependency" }
+                if (($deps | Where-Object id -eq "Ranvier.View$suffix").version -ne '0.9.0') { throw "$id has unexpected view dependency" }
+                if (($deps | Where-Object id -eq "Ranvier.View.Dom$suffix").version -ne '0.9.0') { throw "$id has unexpected view dom dependency" }
+                if (($deps | Where-Object id -eq "Ranvier.Css$suffix").version -ne '0.4.0') { throw "$id has unexpected css dependency" }
+                if (($deps | Where-Object id -eq "Ranvier.Css.View$suffix").version -ne '0.4.1') { throw "$id has unexpected css view dependency" }
                 $keyboard = "Ranvier.Keyboard.Dom$suffix"
             } else {
-                if (($deps | Where-Object id -eq "Ranvier$suffix").version -ne '0.2.5') { throw "$id has unexpected core dependency" }
+                if (($deps | Where-Object id -eq "Ranvier$suffix").version -ne '0.2.7') { throw "$id has unexpected core dependency" }
                 if ($names -notcontains 'fable/Keymap.fs') { throw "$id missing Fable keymap source" }
                 $keyboard = "Ranvier.Keyboard$suffix"
             }
-            if (($deps | Where-Object id -eq $keyboard).version -ne '0.2.0') { throw "$id has unexpected keyboard dependency" }
+            if (($deps | Where-Object id -eq $keyboard).version -ne '0.3.0') { throw "$id has unexpected keyboard dependency" }
         }
         Write-Host "Verified $id $version"
     } finally { $archive.Dispose() }
