@@ -9,7 +9,7 @@ Build the sample in a checkout of the baseline tag and in the candidate checkout
 ```powershell
 dotnet build "<baseline-checkout>/samples/EditorShowcase" -c Release
 dotnet build samples/EditorShowcase -c Release
-./scripts/compare-editor.ps1 -Baseline "<baseline-checkout>/samples/EditorShowcase/bin/Release/net10.0/EditorShowcase.dll" -Candidate samples/EditorShowcase/bin/Release/net10.0/EditorShowcase.dll > comparison.json
+./build.sh compare-editor --baseline "<baseline-checkout>/samples/EditorShowcase/bin/Release/net10.0/EditorShowcase.dll" --candidate samples/EditorShowcase/bin/Release/net10.0/EditorShowcase.dll > comparison.json
 ```
 
 The runner focuses a hidden window, disables tiered compilation, and alternates process order between blocks. Each fresh process runs five rounds. Each round warms up for 30 turns and measures 160. The typing workload checks the inserted character count. Compare the candidate-minus-baseline differences in whole-turn time within blocks, then repeat promising changes with `-Frames 320`. Whole-turn time includes input dispatch, the showcase callback and a nonblocking native window step. Preserve the native input and accessibility tests alongside any performance improvement.

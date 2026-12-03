@@ -38,4 +38,4 @@ jobs:
           opam install rocq-core.9.1.0 rocq-stdlib.9.2.0 rocq-stdpp.1.13.0 rocq-iris-heap-lang.4.5.0
           opam clean --download-cache --logs --repo-cache --untracked
       - name: Compile, audit and compare with the release assemblies
-        run: opam exec --switch=ranvier-proofs -- bash proofs/check.sh
+        run: opam exec --switch=ranvier-proofs -- ./build.sh proofs

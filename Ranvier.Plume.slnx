@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Build/Build.fsproj" />
   <Folder Name="/.environment/">
     <File Path=".editorconfig" />
     <File Path=".gitignore" />
@@ -11,7 +12,8 @@
     <File Path="AGENTS.md" />
   </Folder>
   <Folder Name="/Build/">
-    <File Path="build.fsx" />
+    <File Path="build.sh" />
+    <File Path="build.cmd" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Ranvier.Plume/Ranvier.Plume.fsproj" />
@@ -21,6 +23,7 @@
     <Project Path="samples/EditorShowcase/EditorShowcase.fsproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="proofs/Tools/ProofTools.fsproj" />
     <Project Path="tests/Ranvier.Plume.Tests/Ranvier.Plume.Tests.fsproj" />
     <Project Path="tests/Ranvier.Plume.View.Tests/Ranvier.Plume.View.Tests.fsproj" />
   </Folder>

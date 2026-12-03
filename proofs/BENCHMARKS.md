@@ -1,6 +1,6 @@
 # Retention and text materialization
 
-Measured here on Windows x64 with the .NET 10 Release assemblies. The baseline includes the UTF-16 correctness fix and precedes the optimisation commits. Run the same [retention](BenchRetention.fsx) and [text](BenchText.fsx) scripts against each build with `DOTNET_TieredCompilation=0`. Each script warms the workload and reports the median of nine timed loops per process. The tables give the median of three process medians per revision, run in alternating order. Timing varies with machine load.
+Measured here on Windows x64 with the .NET 10 Release assemblies. The baseline includes the UTF-16 correctness fix and precedes the optimisation commits. Run the same [retention](Tools/BenchRetention.fs) and [text](Tools/BenchText.fs) benchmarks against each build with `DOTNET_TieredCompilation=0`. Each script warms the workload and reports the median of nine timed loops per process. The tables give the median of three process medians per revision, run in alternating order. Timing varies with machine load.
 
 | Empty transaction dispatch | Baseline ns/append | Optimised ns/append |
 | --- | ---: | ---: |

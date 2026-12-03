@@ -11,9 +11,9 @@ From the checkout, run these commands in separate invocations.
 
 ```sh
 dotnet run -c Release --project samples/EditorShowcase
-dotnet fsi --exec build.fsx -- ci
-dotnet fsi --exec build.fsx -- check
-dotnet fsi --exec build.fsx -- traced
+./build.sh ci
+./build.sh check
+./build.sh traced
 dotnet run --project docs/docs.fsproj -c Release -- build --strict
 ```
 

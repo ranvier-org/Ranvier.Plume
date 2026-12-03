@@ -18,20 +18,11 @@ jobs:
             8.0.x
             10.0.x
       - name: Build and test core and native view
-        run: dotnet fsi --exec build.fsx -- ci
+        run: ./build.cmd ci
       - name: Test traced libraries
-        run: dotnet fsi --exec build.fsx -- traced
-      - name: Pack both library families
-        shell: pwsh
-        run: |
-          foreach ($trace in 'false','true') {
-            foreach ($id in 'Ranvier.Plume','Ranvier.Plume.View') {
-              dotnet pack "src/$id/$id.fsproj" -c Release "-p:RanvierTrace=$trace" --artifacts-path "artifacts/build-$trace" -o artifacts/packages
-              if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            }
-          }
-      - name: Inspect package identities, contents and dependencies
-        run: ./scripts/check-packages.ps1 -Directory artifacts/packages
+        run: ./build.cmd traced
+      - name: Pack and inspect both library families
+        run: ./build.cmd pack
       - uses: actions/upload-artifact@v4
         with:
           name: nuget-packages

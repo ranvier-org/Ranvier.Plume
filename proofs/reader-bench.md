@@ -4,7 +4,7 @@
 
 ## Public reader
 
-Measured here on Windows x64, .NET 10 Release, with tiered compilation disabled. [BenchReader.fsx](BenchReader.fsx) times public `LogReader.Read()` including memo evaluation. Dispatch and setup take place outside the timed interval. Each of 256 readers consumes a fresh batch in each of 16 cycles. The table gives the median of four process medians per build, with seven samples per process after warm-up. Baseline/candidate process order was ABBA ABBA. Bytes come from the thread allocation counter.
+Measured here on Windows x64, .NET 10 Release, with tiered compilation disabled. [BenchReader.fs](Tools/BenchReader.fs) times public `LogReader.Read()` including memo evaluation. Dispatch and setup take place outside the timed interval. Each of 256 readers consumes a fresh batch in each of 16 cycles. The table gives the median of four process medians per build, with seven samples per process after warm-up. Baseline/candidate process order was ABBA ABBA. Bytes come from the thread allocation counter.
 
 | Transactions per read | Published ns/read | Direct copy ns/read | Published B/read | Direct copy B/read |
 | ---: | ---: | ---: | ---: | ---: |
@@ -14,7 +14,7 @@ Measured here on Windows x64, .NET 10 Release, with tiered compilation disabled.
 
 Allocations fell at every size in every run. Timing varied most at the largest batch, where each build won two of the four pairs. The allocation saving is the basis for keeping this change.
 
-To reproduce, use an EditorShowcase Release output directory containing either the published Ranvier.Plume and Ranvier.Plume.View packages pinned to 0.1.1 or the local project references. In PowerShell run `$env:DOTNET_TieredCompilation='0'` and `dotnet fsi --lib:<absolute-output-directory> --exec proofs/BenchReader.fsx` with each output.
+To reproduce, use an EditorShowcase Release output directory containing either the published Ranvier.Plume and Ranvier.Plume.View packages pinned to 0.1.1 or the local project references. In PowerShell run `$env:DOTNET_TieredCompilation='0'` and `./build.sh bench-reader --lib-dir <absolute-output-directory>` with each output.
 
 ## Native showcase
 
