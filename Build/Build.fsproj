@@ -12,6 +12,7 @@
   <ItemGroup>
     <Compile Include="Maintenance.fs" />
     <Compile Include="Measurements.fs" />
+    <Compile Include="Release.fs" />
     <Compile Include="Program.fs" />
     <PackageReference Include="Ranvier.Build" Version="0.2.2" />
     <PackageReference Include="Ranvier.Build.Recipes" Version="0.2.2" />

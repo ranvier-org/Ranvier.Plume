@@ -124,6 +124,7 @@ let run writeJson argv =
         cliName "build.sh"
         description "Build, verify and package Ranvier.Plume"
         tui
+        Release.commands
         command "proofs" { Measurements.proofs }
         command "compare-editor" { Measurements.compare writeJson }
         Measurements.benchmark "bench-reader"

@@ -29,10 +29,7 @@ jobs:
           [[ "$RUN_ID" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" | jq -e --arg sha "$GITHUB_SHA" '.path == ".github/workflows/ci.yml" and .event == "push" and .head_branch == "main" and .head_sha == $sha and .conclusion == "success"'
           gh run download "$RUN_ID" -n nuget-packages -D packages
-          version=$(dotnet msbuild src/Ranvier.Plume/Ranvier.Plume.fsproj -getProperty:Version)
-          for id in Ranvier.Plume{,.Traced,.View,.View.Traced}; do test -f "packages/$id.$version.nupkg"; done
-          test "$(find packages -name '*.nupkg' | wc -l)" -eq 4
-          echo "VERSION=$version" >> "$GITHUB_ENV"
+          ./build.sh publish-artifacts --dry-run --write-github-env
       - uses: NuGet/login@v1
         id: login
         with:
@@ -40,10 +37,7 @@ jobs:
       - name: Publish verified packages
         env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
-        run: |
-          for id in Ranvier.Plume{,.Traced,.View,.View.Traced}; do
-            dotnet nuget push "packages/$id.$VERSION.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
-          done
+        run: ./build.sh publish-artifacts
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
