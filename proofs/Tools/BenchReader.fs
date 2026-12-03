@@ -1,7 +1,6 @@
+module BenchReader
+
 // Pass --lib:<Release output directory> to fsi to select the assemblies.
-#r "Ranvier.dll"
-#r "Ranvier.Keyboard.dll"
-#r "Ranvier.Plume.dll"
 
 open System
 open System.Diagnostics
@@ -27,9 +26,10 @@ let sample batchSize =
     if observed <> reads * batchSize then failwith "unexpected batch size"
     float ticks * 1e9 / float Stopwatch.Frequency / float reads, bytes / int64 reads
 
-for size in [1; 16; 256] do
-    sample size |> ignore
-    let results = Array.init 7 (fun _ -> sample size)
-    let ns = (results |> Array.map fst |> Array.sort).[3]
-    let bytes = (results |> Array.map snd |> Array.sort).[3]
-    printfn "%d tx/read: %.1f ns/read, %d B/read" size ns bytes
+let measure () =
+    for size in [1; 16; 256] do
+        sample size |> ignore
+        let results = Array.init 7 (fun _ -> sample size)
+        let ns = (results |> Array.map fst |> Array.sort).[3]
+        let bytes = (results |> Array.map snd |> Array.sort).[3]
+        printfn "%d tx/read: %.1f ns/read, %d B/read" size ns bytes

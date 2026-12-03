@@ -28,7 +28,7 @@ module Columns =
     // The characters two columns wide, as ranges of code points in order: the classes W (wide) and F (fullwidth)
     // of Unicode's East Asian Width property, with the defaults the data file gives the code points it does not
     // list. Derived from EastAsianWidth-18.0.0.txt of 2026-06-29.
-    // `dotnet fsi --exec build.fsx -- widths <the data file>` compares this table with a data file, and prints the
+    // `./build.sh widths <the data file>` compares this table with a data file, and prints the
     // table to put here when they differ.
     let private wide: struct (int * int)[] =
         [|

@@ -14,7 +14,7 @@ the phase plan are in `docs/DOSSIER.md`; the phase 1 build plan is in `docs/supe
 - `tests/Ranvier.Plume.View.Tests`: a hidden-window smoke test of the view.
 - `samples/EditorShowcase`: the benchmark sample.
 
-Always pass `--exec` when invoking `dotnet fsi` (`dotnet fsi --exec build.fsx -- ci`).
+Use `./build.sh` on POSIX and `./build.cmd` on Windows.
 
 ## Library constraints
 
@@ -31,24 +31,24 @@ Always pass `--exec` when invoking `dotnet fsi` (`dotnet fsi --exec build.fsx --
 
 ## Before reporting work as done
 
-`dotnet fsi --exec build.fsx -- ci` builds the solution in Release and runs every test project unfiltered.
+`./build.sh ci` builds the solution in Release and runs every test project unfiltered.
 
-`dotnet fsi --exec build.fsx -- check` builds the solution in Debug and runs `rfs check --fail-on-error`. `rfs`
+`./build.sh check` builds the solution in Debug and runs `rfs check --fail-on-error`. `rfs`
 reads the Debug configuration, so it needs that build once; a Release build after it changes nothing `rfs` reads.
 
-`dotnet fsi --exec build.fsx -- dev` runs the sample under the hot reload host with its window off screen, on a
+`./build.sh dev` runs the sample under the hot reload host with its window off screen, on a
 copy of its sources, through the steps of `samples/EditorShowcase/hot-reload.json`.
 
-`dotnet fsi --exec build.fsx -- traced` builds both libraries with `-p:RanvierTrace=true` and runs the state tests
+`./build.sh traced` builds both libraries with `-p:RanvierTrace=true` and runs the state tests
 on them, in a copy of the tree.
 
-`dotnet fsi --exec build.fsx -- acceptance` recomputes the verdicts of the dossier's section 7 from the recorded
+`./build.sh acceptance` recomputes the verdicts of the dossier's section 7 from the recorded
 benchmark runs in `docs/bench` and from memory and loading runs it makes.
 
-`dotnet fsi --exec build.fsx -- red` shows the tests of plan tasks 1 and 2 failing to compile without their
+`./build.sh red` shows the tests of plan tasks 1 and 2 failing to compile without their
 implementation, each in a copy of its task's commit.
 
-`dotnet fsi --exec build.fsx -- widths <EastAsianWidth.txt>` compares the table of wide characters in
+`./build.sh widths <EastAsianWidth.txt>` compares the table of wide characters in
 `src/Ranvier.Plume/Columns.fs` with a copy of Unicode's data file. Run it when the table or the Unicode version
 changes; the file is not in the repository.
 
@@ -57,3 +57,10 @@ changes; the file is not in the repository.
 Write a task's tests before its code, and run them to see them fail. Tick a plan step that says "run; it fails"
 when that run was made, with its output. Phase 1 wrote the code first in every task (`docs/ACCEPTANCE.md`, "The
 order the work was done in").
+
+## Native build runner
+
+Use `./build.sh` from the repository root or `build.cmd` from Windows cmd.
+The launcher publishes the Build project on demand and reuses its executable in
+`.artifacts/build/`. Run `./build.sh --schema` to list commands and options,
+`./build.sh ci --explain` to inspect the verification stages, and `./build.sh ci` to run them.

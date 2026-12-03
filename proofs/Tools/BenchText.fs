@@ -1,5 +1,4 @@
-#I "../tests/Ranvier.Plume.Tests/bin/Release/net10.0"
-#r "Ranvier.Plume.dll"
+module BenchText
 
 open System
 open System.Diagnostics
@@ -19,7 +18,8 @@ let sample (input: string) =
     if checksum <> iterations * input.Length then failwith "unexpected text length"
     watch.Elapsed.TotalNanoseconds / float iterations, allocated / int64 iterations
 
-for input in ["let answer = 42"; "let a = 1\r\nlet b = 2"; String.replicate 300 "alpha λ🙂\r\n"] do
-    sample input |> ignore
-    let time, bytes = (Array.init 9 (fun _ -> sample input) |> Array.sort)[4]
-    printfn "%d chars: %.1f ns/read, %d B/read" input.Length time bytes
+let measure () =
+    for input in ["let answer = 42"; "let a = 1\r\nlet b = 2"; String.replicate 300 "alpha λ🙂\r\n"] do
+        sample input |> ignore
+        let time, bytes = (Array.init 9 (fun _ -> sample input) |> Array.sort)[4]
+        printfn "%d chars: %.1f ns/read, %d B/read" input.Length time bytes

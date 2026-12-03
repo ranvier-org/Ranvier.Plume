@@ -73,17 +73,17 @@ The [formal verification suite](proofs/README.md) covers edit inversion, retaine
 ## Build, test and measure
 
 ```
-dotnet fsi --exec build.fsx -- ci
+./build.sh ci
 ```
 
 builds the solution in Release and runs both test projects, the state tests on `net10.0` and `net8.0` (the view
 tests open hidden windows).
-`dotnet fsi --exec build.fsx -- check` builds it in Debug and runs `rfs check --fail-on-error`.
-`dotnet fsi --exec build.fsx -- dev` runs the sample under the hot reload host, window off screen, and checks that
+`./build.sh check` builds it in Debug and runs `rfs check --fail-on-error`.
+`./build.sh dev` runs the sample under the hot reload host, window off screen, and checks that
 edits to a copy of its sources reach the page.
-`dotnet fsi --exec build.fsx -- traced` builds both libraries on the traced core and runs the state tests on them.
-`dotnet fsi --exec build.fsx -- acceptance` recomputes the acceptance verdicts of the dossier's section 7.
-`dotnet fsi --exec build.fsx -- red` shows the tests of plan tasks 1 and 2 failing to compile without their
+`./build.sh traced` builds both libraries on the traced core and runs the state tests on them.
+`./build.sh acceptance` recomputes the acceptance verdicts of the dossier's section 7.
+`./build.sh red` shows the tests of plan tasks 1 and 2 failing to compile without their
 implementation.
 
 The sample in `samples/EditorShowcase` is the workspace's `EditorShowcase` rebuilt on the library:

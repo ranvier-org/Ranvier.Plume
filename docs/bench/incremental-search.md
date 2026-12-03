@@ -23,4 +23,4 @@ Measured here with the published 0.2.0 packages and their tagged showcase versus
 | active | typing | 1.742 | 2.056 | 0.243 |
 | active | lines x3 | 1.364 | 1.475 | 0.075 |
 
-Run `scripts/compare-editor.ps1 -Baseline <baseline DLL> -Candidate <candidate DLL>` once with `PLUME_PROFILE_SEARCH` unset and again with it set to `Mu: float`. The process-level samples preserve the individual runs and timing components. [Idle query](incremental-search-idle.json) · [Active query](incremental-search-active.json)
+Run `./build.sh compare-editor --baseline <baseline DLL> --candidate <candidate DLL>` once with `PLUME_PROFILE_SEARCH` unset and again with it set to `Mu: float`. The process-level samples preserve the individual runs and timing components. [Idle query](incremental-search-idle.json) · [Active query](incremental-search-active.json)

@@ -1,8 +1,4 @@
-#I "../tests/Ranvier.Plume.Tests/bin/Release/net10.0"
-#r "Ranvier.dll"
-#r "Ranvier.Keyboard.dll"
-#r "Ranvier.Plume.dll"
-#load "../samples/EditorShowcase/Sample.fs"
+module MeasureSearch
 
 open System.Diagnostics
 open Ranvier
@@ -36,4 +32,5 @@ let run (file: EditorShowcase.Sample.SampleFile) =
             edited.Add updated
     printfn "%s (%d lines): query + first match %.3f ms; cached next %.4f ms; edit + next %.3f ms" file.Name file.Count (median (cold.ToArray())) (median (warm.ToArray())) (median (edited.ToArray()))
 
-for file in EditorShowcase.Sample.files () |> Array.rev do run file
+let measure () =
+    for file in EditorShowcase.Sample.files () |> Array.rev do run file
