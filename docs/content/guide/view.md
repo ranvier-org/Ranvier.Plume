@@ -21,7 +21,7 @@ let fileView =
 
 After mounting, `EditorView.current editor` returns a value option. Use the mounted view’s `Focus()`, `ScrollTo` or `ScrollBy` to drive it. Read `Viewport` to follow the visible lines. `PosAtCoords` maps a viewport point to a text offset, and `CoordsAtPos` returns the character rectangle on the sheet.
 
-Use `Gutter.define` to place a marker beside each visible line. Its key function declares which extra state can invalidate the markers. Use `Layer.define` for rectangles above or below the text. Assign classes to markers and supply their rules through the host stylesheet. The showcase’s [style definitions](https://github.com/ranvier-org/Ranvier.Plume/blob/main/samples/EditorShowcase/Styles.fs) and [stylesheet assembly](https://github.com/ranvier-org/Ranvier.Plume/blob/main/samples/EditorShowcase/LiveSheet.fs) show how they reach the native renderer.
+Use `Gutter.define` to place a marker beside each visible line. Its key function declares which extra state can invalidate the markers. Use `Layer.define` for rectangles above or below the text. Assign classes to markers and supply their rules through the host stylesheet. The showcase’s [style definitions](https://github.com/ranvier-org/Ranvier.Plume.NET/blob/main/samples/EditorShowcase/Styles.fs) and [stylesheet assembly](https://github.com/ranvier-org/Ranvier.Plume.NET/blob/main/samples/EditorShowcase/LiveSheet.fs) show how they reach the native renderer.
 
 ## Text entry and accessible selection
 

@@ -1,6 +1,6 @@
 # Proofs of Plume editor invariants
 
-The suite follows [Ranvier.View's pure models and conformance checks](https://github.com/ranvier-org/Ranvier.View/tree/main/proofs) and [Ranvier's Iris heap specifications and assumption audit](https://github.com/ranvier-org/Ranvier/tree/main/proofs).
+The suite follows [Ranvier.View's pure models and conformance checks](https://github.com/ranvier-org/Ranvier.View.NET/tree/main/proofs) and [Ranvier's Iris heap specifications and assumption audit](https://github.com/ranvier-org/Ranvier.NET/tree/main/proofs).
 
 | Production code | Checked property |
 | --- | --- |
@@ -25,7 +25,7 @@ With .NET and the [pinned opam toolchain](../.github/workflows/proofs.yml), run 
 
 ## UTF-16 boundaries
 
-The differential fixture includes every UTF-16 offset in `aλ🙂b`, including the interior of the surrogate pair. The original failing edit inserted `x` at the start and deleted the first three code units. The current check compares both the resulting low surrogate and the inverse edit with the reference sequence. Rope leaves retain the exact line when its code units cannot be represented by UTF-8. See [issue #3](https://github.com/ranvier-org/Ranvier.Plume/issues/3).
+The differential fixture includes every UTF-16 offset in `aλ🙂b`, including the interior of the surrogate pair. The original failing edit inserted `x` at the start and deleted the first three code units. The current check compares both the resulting low surrogate and the inverse edit with the reference sequence. Rope leaves retain the exact line when its code units cannot be represented by UTF-8. See [issue #3](https://github.com/ranvier-org/Ranvier.Plume.NET/issues/3).
 
 ## Editor tools
 

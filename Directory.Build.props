@@ -3,12 +3,12 @@
 
     <PropertyGroup>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
-        <RepositoryUrl>https://github.com/ranvier-org/Ranvier.Plume</RepositoryUrl>
+        <RepositoryUrl>https://github.com/ranvier-org/Ranvier.Plume.NET</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <Authors>shayanhabibi</Authors>
         <Copyright>Copyright (c) 2026 Shayan Habibi</Copyright>
-        <PackageProjectUrl>https://ranvier-org.github.io/Ranvier.Plume/</PackageProjectUrl>
+        <PackageProjectUrl>https://ranvier-org.github.io/Ranvier.Plume.NET/</PackageProjectUrl>
         <PackageReleaseNotes>Bounds editor markup retention, verifies coalesced posts, and aligns Ranvier 0.2.7, Keyboard 0.3.0, View 0.9.0, and Css.View 0.4.1 cohort floors.</PackageReleaseNotes>
         <PublishRepositoryUrl>true</PublishRepositoryUrl>
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
